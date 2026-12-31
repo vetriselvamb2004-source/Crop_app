@@ -79,6 +79,6 @@ def ask(q):
 
 with gr.Blocks() as app:
     gr.Interface(predict, gr.Image(), "text")
-    gr.ChatInterface(chat)
+        gr.ChatInterface(lambda msg, history: ask(msg))
 
 app.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 10000)))

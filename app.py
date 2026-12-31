@@ -3,6 +3,7 @@ import os
 import numpy as np
 import tensorflow as tf
 import gradio as gr
+import time
 from google import genai
 
 model = tf.keras.models.load_model("crop_model.keras")
@@ -64,11 +65,17 @@ def predict(img):
             f"சிகிச்சை: {treatments[i]}\n"
             "மருந்து அளவுக்கு லேபிளை பார்க்கவும் அல்லது வேளாண் அலுவலரிடம் கேட்கவும்.")
 
-def chat(msg, history):
-    r = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents="நீ விவசாய உதவியாளர். எளிய தமிழில் பதில் சொல்: " + msg)
-    return r.text
+
+def ask(q):
+    for i in range(3):
+        try:
+            r = client.models.generate_content(
+                model="gemini-2.5-flash-lite",
+                contents="நீ தமிழ் விவசாய உதவியாளர். எளிய தமிழில் சுருக்கமாக பதில் சொல்லு. கேள்வி: " + q)
+            return r.text
+        except Exception:
+            time.sleep(2)
+    return "இப்போது சேவை பிசியாக உள்ளது. சிறிது நேரம் கழித்து மீண்டும் கேளுங்கள்."
 
 with gr.Blocks() as app:
     gr.Interface(predict, gr.Image(), "text")

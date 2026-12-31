@@ -73,7 +73,7 @@ def ask(q):
                 model="gemini-2.5-flash-lite",
                 contents="நீ தமிழ் விவசாய உதவியாளர். எளிய தமிழில் சுருக்கமாக பதில் சொல்லு. கேள்வி: " + q)
             return r.text
-         except Exception as e:
+        except Exception as e:
             print("GEMINI ERROR:", e)
             time.sleep(2)
     return "இப்போது சேவை பிசியாக உள்ளது. சிறிது நேரம் கழித்து மீண்டும் கேளுங்கள்."

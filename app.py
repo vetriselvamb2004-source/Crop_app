@@ -15,7 +15,7 @@ def predict(img):
 
 def chat(msg, history):
     r = client.models.generate_content(
-        model="gemini-3.6-flash",
+        model="gemini-3.8-flash",
         contents="நீ விவசாய உதவியாளர். எளிய தமிழில் பதில் சொல்: " + msg)
     return r.text
 
